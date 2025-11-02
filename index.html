@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenG (نیروگاه سبز گلرنگ) - Innovation Proposal</title>
+    <style>
+        /* --- Google Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        /* --- CSS Variables --- */
+        :root {
+            --primary-green: #00ff87;
+            --secondary-green: #00c769;
+            --dark-bg: #0c0c14;
+            --glass-bg: rgba(10, 25, 47, 0.4);
+            --glass-border: rgba(0, 255, 135, 0.2);
+            --text-light: #e0e0e0;
+            --text-dark: #a8b2d1;
+            --text-heading: #ffffff;
+            --glow-color: rgba(0, 255, 135, 0.5);
+        }
+
+        /* --- Base Styles & Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(at 20% 20%, hsla(152, 98%, 49%, 0.15) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, hsla(240, 100%, 75%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 80% 80%, hsla(152, 98%, 49%, 0.15) 0px, transparent 50%);
+        }
+
+        /* --- Animated Background --- */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: var(--dark-bg);
+            animation: background-pan 20s linear infinite;
+            background-image: 
+                radial-gradient(circle at 10% 20%, var(--primary-green), transparent 30%),
+                radial-gradient(circle at 80% 90%, #3a7bd5, transparent 30%);
+            background-size: 300% 300%;
+            opacity: 0.1;
+        }
+
+        @keyframes background-pan {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3, h4 {
+            font-family: 'Vazirmatn', 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px var(--glow-color);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+        }
+        
+        h4 {
+            font-size: 1.4rem;
+            color: var(--text-light);
+            margin-top: 2rem;
+        }
+
+        p {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--primary-green);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: var(--text-heading);
+            text-shadow: 0 0 8px var(--glow-color);
+        }
+        
+        code, pre {
+            font-family: 'Courier New', Courier, monospace;
+            background: rgba(0,0,0,0.3);
+            padding: 1em;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            color: #c5d1de;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.9em;
+            direction: ltr; /* Important for code blocks */
+            text-align: left;
+        }
+
+        /* --- Layout & Containers --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Glassmorphism Card --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, var(--primary-green) 0%, transparent 70%);
+            opacity: 0.1;
+            pointer-events: none;
+            transition: transform 0.5s ease;
+        }
+        
+        .glass-card:hover::before {
+            transform: scale(1.2);
+        }
+
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: url('1.png') no-repeat center center/cover;
+            background-attachment: fixed;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, var(--dark-bg) 5%, transparent 50%);
+        }
+        .hero-content {
+            z-index: 1;
+            padding: 20px;
+        }
+        
+        .hero .tagline {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--text-light);
+            letter-spacing: 2px;
+            margin: 1rem 0 2rem;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        
+        .hero .slogan {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            background: rgba(0,0,0,0.3);
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            border: 1px solid var(--glass-border);
+            margin-top: 2rem;
+        }
+
+        /* --- Content Sections --- */
+        .content-section ul, .content-section ol {
+            padding-right: 2rem; /* RTL padding */
+            margin-bottom: 1rem;
+        }
+
+        .content-section li {
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+        }
+
+        .content-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            direction: ltr; /* Tables often look better LTR even with RTL text */
+            text-align: left;
+        }
+
+        .content-section th, .content-section td {
+            border: 1px solid var(--glass-border);
+            padding: 12px 15px;
+            color: var(--text-dark);
+        }
+
+        .content-section th {
+            background-color: rgba(0, 255, 135, 0.1);
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+        
+        .content-section td:first-child, .content-section td b {
+            font-weight: bold;
+            color: var(--text-light);
+        }
+
+        .infograph-container, .image-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .infograph-container img, .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 0 25px var(--glow-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .infograph-container img:hover, .image-container img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 40px var(--glow-color);
+        }
+
+        .infograph-container p {
+            margin-top: 1rem;
+            font-style: italic;
+            color: var(--primary-green);
+        }
+        
+        /* --- About Me Section --- */
+        #about-me {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 2px solid var(--primary-green);
+            padding: 60px 0;
+        }
+        
+        .about-me-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-me-photo {
+            flex-shrink: 0;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: url('3.png') no-repeat center center/cover; /* Placeholder for personal photo */
+            border: 4px solid var(--primary-green);
+            box-shadow: 0 0 20px var(--glow-color);
+        }
+
+        .about-me-details h2 {
+            margin-bottom: 0.5rem;
+            border-bottom: none;
+        }
+
+        .about-me-details .title {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info {
+            list-style: none;
+            padding: 0;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+        
+        .contact-info li a {
+             display: flex;
+             align-items: center;
+             color: var(--text-light);
+        }
+        
+        .contact-info li a:hover {
+            color: var(--primary-green);
+        }
+
+        .contact-info svg {
+            width: 24px;
+            height: 24px;
+            margin-left: 15px; /* RTL margin */
+            fill: var(--primary-green);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .hero { background-attachment: scroll; }
+            .glass-card { padding: 30px; }
+            .about-me-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about-me-details { width: 100%; }
+            .contact-info li { justify-content: center; }
+            .contact-info li a { justify-content: center; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <h1>طرح GreenG (نیروگاه سبز گلرنگ)</h1>
+            <p class="tagline">Every Stop Creates Power — Every Watt Creates Value</p>
+            <div class="slogan">هر توقف، یک شروع است</div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Introduction Section -->
+        <section class="container fade-in">
+            <div class="glass-card">
+                <p>GreenG یک سیستم نوآورانه و چندمنظوره است که از توقف خودروها در پارکینگ‌های گلرنگ، برق تولید می‌کند — اما نه فقط برق. با ترکیب هوشمندانه‌ی فناوری هیدرولیکی سرعت‌گیرهای مولد انرژی، سقف‌های خورشیدی، شبکه DC، روشنایی LED، و نمایشگرهای دیجیتال تبلیغاتی، این طرح انرژی پنهان ترافیک را به منبعی برای تغذیه روشنایی پارکینگ، کاهش هزینه‌ها، اعتبارسازی برند و درآمدزایی پایدار تبدیل می‌کند. GreenG، ثابت می‌کند که حتی ساده‌ترین حرکت‌های روزمره هم  یک جریان پایدار برای گلرنگ هستند.</p>
+                <p>GreenG یک سیستم ترکیبی هوشمند است که از دو منبع انرژی استفاده می‌کند:
+                <br>۱) انرژی جنبشی خودروها که از طریق سرعت‌گیرهای هیدرولیکی به برق تبدیل می‌شود،
+                <br>۲) انرژی خورشیدی که روی سقف شرکت تولید و به شبکه‌ی برق داخلی تزریق می‌شود.
+                <br>این برق در یک میکروگرید DC ذخیره و مدیریت می‌شود تا برای روشنایی LED، دوربین‌ها یا تابلوهای دیجیتال تبلیغاتی مورد استفاده قرار گیرد. به زبان ساده: هر عبور خودرو، هر تابش خورشید، تبدیل می‌شود به جریان هوشمند انرژی سبز در پارکینگ گلرنگ.</p>
+            </div>
+        </section>
+
+        <!-- Section: Technical Architecture -->
+        <section class="container fade-in">
+            <div class="glass-card content-section">
+                <h2>طرح توجیهی و فنی–مهندسی پروژه GreenG Hybrid</h2>
+                <h3>1) معماری کلان سیستم (High-Level Architecture)</h3>
+                <pre><code>
+         ┌───────────────────── PV Canopy (15–20 kWp) ─────────────────────┐
+         │     MPPT-1                                                     │
+         └──────────────┬───────────────────────────┬──────────────────────┘
+                        │                           │
+                        ▼                           ▼
+                ┌─────────────┐               ┌─────────────┐
+                │   DC BUS    │◄──────────────│ Supercap    │   جذب پیک‌ها
+                │   48–96 V   │               │ (0.5–2 kWh) │
+                └─────┬───────┘               └─────┬───────┘
+                      │                             │
+     Hydraulic GP-SB  │                             │
+  ┌───────────────────▼───────────┐                 │
+  │  Accumulator  ──► Hydraulic   │                 │
+  │  (Pressure)     Motor/Gen DC  │──► Rectifier/   │
+  │  + Check Valve  (1–3 kW pk)   │    DC/DC (MPPT) │
+  └───────────────────────────────┘                 │
+                      │                             │
+                      ├────────► LiFePO₄ Battery (5–10 kWh) ───► Inverter (only if AC loads)
+                      │
+                      ├────────► Direct DC Loads: LED, CCTV, IoT
+                      │
+                      └────────► Edge Controller (ESP32) + Metering + Comms
+                                 │
+                                 ├──► Dashboard (Web) + API (CSR/ESG)
+                                 └──► Public LED Display (Energy, CO₂, Sponsors/Ads)
+                </code></pre>
+                <p><b>منطق:</b> انرژی «پیوسته و پرقدرت» PV + انرژی «پالسی» سرعت‌گیر هیدرولیکی روی اتو‌بوس DC تجمیع می‌شوند. سوپرکپ پیک‌های لحظه‌ای را می‌گیرد؛ باتری LiFePO₄ انرژی را هموار می‌کند؛ بارهای DC (LED/دوربین/IoT) مستقیم تغذیه می‌شوند و فقط در صورت نیاز به AC، اینورتر وارد مدار می‌شود (کاهش تلفات).</p>
+                
+                <div class="infograph-container">
+                    <img src="2.png" alt="GreenG Infograph">
+                    <p>اینفوگرافیک سیستم GreenG</p>
+                </div>
+
+                <h3>2) زیرسامانه‌ها و طراحی تفصیلی</h3>
+                <h4>2.1 سرعت‌گیر هیدرولیکی (Hydraulic GP-SB – KERS)</h4>
+                <ul>
+                    <li><b>مکانیک:</b> صفحه فوقانی ضدسایش با پروفیل نرم (افزایش راحتی و کاهش شوک)، مکانیزم انتقال نیرو به پیستون هیدرولیک.</li>
+                    <li><b>هیدرولیک:</b> آکومولاتور گازی (N₂ pre-charge) برای ذخیره فشار؛ چک‌والو برای جلوگیری از برگشت؛ valve control برای تخلیه کنترل‌شده فشار به موتور/ژنراتور DC.</li>
+                    <li><b>ژنراتور:</b> DC BLDC با گشتاور بالا (1–3 kW peak)؛ کوپلینگ مغناطیسی برای کاهش سایش؛ سنکرون با فشار آکومولاتور.</li>
+                    <li><b>الکترونیک قدرت:</b> رکتیفایر + DC/DC با MPPT اختصاصی KERS (پیگیری نقطه توان بهینه دبی–فشار).</li>
+                    <li><b>بهره‌برداری:</b> آستانه فعال‌سازی (Preload) چندگانه برای پوشش وزن/سرعت متفاوت سواری، SUV، ون خدماتی (آرایش چندماژولی پشت‌سرهم با پیش‌بار متنوع)</li>
+                </ul>
+                <h4>2.2 میکروگرید DC (48–96 V)</h4>
+                <ul>
+                    <li><b>هدف:</b> کاهش تلفات تبدیل و امکان تغذیه مستقیم بارهای DC.</li>
+                    <li><b>اجزا:</b> باس‌بار با کلیدهای DC، حفاظت اضافه‌ولتاژ/اضافه‌جریان، کنتور DC دقیق، DC/DC (buck–boost)، شارژر باتری LiFePO₄ با BMS صنعتی، سوپرکپ (0.5–2 kWh).</li>
+                    <li><b>کنترل:</b> مدیریت شارژ/دشارژ بر مبنای SOC باتری، دمای سلول و پروفایل بار. اولویت‌دهی بارها (LED امنیتی > CCTV > نمایشگر > شارژ موبایل)</li>
+                </ul>
+                <h4>2.3 سقف خورشیدی (PV Canopy)</h4>
+                 <ul>
+                    <li><b>ظرفیت:</b> 15–20 kWp (فضای ۸–۱۲ جایگاه)</li>
+                    <li><b>تجهیزات:</b> پنل مونو PERC صنعتی، MPPT-1/2 با خروجی به DC BUS، سازه ضدخوردگی، مدیریت آب‌رو و بار برف/باد.</li>
+                    <li><b>تولید:</b> 22–30 MWh/year (به اقلیم و زاویه وابسته).</li>
+                    <li><b>ایمنی:</b> Earthing، SPD، قطع سریع DC، برچسب‌گذاری HSE.</li>
+                </ul>
+                <h4>2.4 روشنایی هوشمند (LED + Presence)</h4>
+                <ul>
+                    <li><b>طراحی فوتومتریک:</b> لوکس هدف پارکینگ (مثلاً 75–120 lx)، بازتاب، یکنواختی.</li>
+                    <li><b>کنترل:</b> سنسور حضور/حرکت، دیمر خطی/پله‌ای، زمان‌بندی شبانه.</li>
+                    <li><b>کاهش مصرف:</b> 40–60% نسبت به فیکسچرهای قدیمی.</li>
+                </ul>
+                <h4>2.5 سامانه پایش و رسانه (IoT + Display)</h4>
+                <ul>
+                    <li><b>سخت‌افزار:</b> ESP32 / صنعتی معادل با RS-485/CAN، کنتورهای DC/AC کلاس 1، سنسور فشار/دما/جریان.</li>
+                    <li><b>نرم‌افزار:</b> داشبورد تحت‌وب (kWh، kW، عبور/روز، CO₂eq saved، Uptime، وضعیت BMS)، API به پورتال CSR/ESG.</li>
+                    <li><b>نمایش عمومی:</b> LED وال با تم گلرنگ، نمایش لحظه‌ای انرژی + جایگاه تبلیغ/اسپنسر.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section: Calculations and Materials -->
+        <section class="container fade-in">
+            <div class="glass-card content-section">
+                <h3>3) مدل فیزیکی، مفروضات و محاسبات انرژی</h3>
+                <h4>3.1 انرژی جنبشی قابل برداشت (Order-of-Magnitude)</h4>
+                <ul>
+                    <li><b>سرعت ورودی رمپ:</b> 15 km/h = 4.17 m/s</li>
+                    <li><b>سرعت خروجی/پس از عبور:</b> 5 km/h = 1.39 m/s</li>
+                    <li><b>اختلاف انرژی جنبشی برای خودروی 1500 kg:</b>
+                    <p style="direction: ltr; text-align: right; color: var(--text-light); font-family: monospace;">ΔE = ½ m (v<sub>1</sub><sup>2</sup> - v<sub>2</sub><sup>2</sup>) ≈ 0.5 × 1500 × (4.17<sup>2</sup> - 1.39<sup>2</sup>) ≈ 11.6 kJ</p>
+                    </li>
+                    <li><b>ضریب برداشت ایمن (بدون آزار راننده، با پروفیل نرم):</b> ~10–25% ⇒ 1.2–2.9 kJ/عبور.</li>
+                    <li><b>زنجیره بازده:</b> مکانیکی 0.8 × هیدرولیک 0.85 × ژنراتور 0.9 × الکترونیک 0.92 ≈ 0.56.</li>
+                    <li><b>انرژی الکتریکی خالص:</b> ~0.7–1.6 kJ/عبور ⇒ 0.19–0.44 Wh/عبور.</li>
+                    <li><b>۵۰۰ عبور/روز ⇒</b> ~95–220 Wh/روز (≈ 0.1–0.22 kWh/روز/واحد).</li>
+                    <li><b>دو ماژول و ترافیک دو طرفه ⇒</b> ~0.2–0.45 kWh/روز جمعاً.</li>
+                </ul>
+                <p><b>نتیجه:</b> KERS به‌تنهایی منبع نمادین است؛ PV+LED بار اصلی اقتصاد را می‌کِشند.</p>
+                <h4>3.2 تولید خورشیدی و اثر روشنایی</h4>
+                <ul>
+                    <li><b>PV 15 kWp با 1500 h/kWp/year ⇒</b> ~22,500 kWh/year.</li>
+                    <li><b>کاهش مصرف LED (سناریوی نوسازی کامل):</b> 40–60% از پایه‌ی پارکینگ (مثلاً 20,000 kWh/year).</li>
+                    <li><b>جمع اثر سالانه انرژی (تولید + صرفه‌جویی):</b> ~30–40 MWh/year.</li>
+                </ul>
+                
+                <h3>4) مواد، استانداردها و الزامات کیفیت</h3>
+                <h4>4.1 مواد و ساخت</h4>
+                <ul>
+                    <li><b>بدنه سرعت‌گیر:</b> فولاد ضدسایش (معادل Hardox/AR400) با پوشش اپوکسی صنعتی + سطح ضدلغزش.</li>
+                    <li><b>اجزای هیدرولیک:</b> سیلندر/پمپ کلاس صنعتی، آکومولاتور CE/ASME، اورینگ NBR/FKM، فیلتر 10–25 µm.</li>
+                    <li><b>الکتریک/قدرت:</b> کابل‌های LSZH، DC disconnect، فیوز/MCB مناسب DC، کنتاکتور دی‌سی، SPD کلاس II.</li>
+                    <li><b>سازه PV:</b> گالوانیزه گرم، پیچ‌ومهره کلاس 8.8، آب‌بندی سقف.</li>
+                </ul>
+                <h4>4.2 استاندارد/آزمون‌ها</h4>
+                <ul>
+                    <li>IP تابلو برق ≥ IP54، Run-Test 168h، تست خستگی ≥ 10⁶ سیکل.</li>
+                    <li>ایمنی الکتریکی: ارتینگ مستقل، حفاظت اضافه‌ولتاژ/کوتاه‌مدار، برچسب‌گذاری و LOTO.</li>
+                    <li>کیفیت: ITP (Inspection & Test Plan) مرحله‌ای؛ FAT (کارخانه)، SAT (سایت)، PAC/FAC.</li>
+                </ul>
+
+                <h3>5) ایمنی، HSE و ترافیک</h3>
+                <ul>
+                    <li>پروفیل رمپ نرم + علامت‌گذاری شبرنگ برای کاهش ریسک.</li>
+                    <li>Traffic Management Plan در نصب (Lane Closure، مخروط، علائم شب‌تاب).</li>
+                    <li>LOTO هنگام سرویس، محافظ مکانیزم متحرک، حفاظت حرارتی موتور/ژنراتور.</li>
+                    <li>فاز راه‌اندازی: محدودیت سرعت موقت + رصد بازخورد رانندگان.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section: Project Management -->
+        <section class="container fade-in">
+            <div class="glass-card content-section">
+                <h3>6) برنامه اجرا، WBS و زمان‌بندی</h3>
+                <h4>6.1 WBS (سطح 2)</h4>
+                <ol>
+                    <li>مدیریت پروژه و حاکمیت (PMO، RACI، کنترل محدوده/زمان/هزینه)</li>
+                    <li>مهندسی تفصیلی (مکانیک، هیدرولیک، الکتریک، کنترل، IoT، HSE-by-Design)</li>
+                    <li>تدارکات و تولید (BoM، RFQ، خرید اقلام Long-Lead، ساخت بدنه، مونتاژ، FAT)</li>
+                    <li>نصب سایت (Civil جزئی، کابل‌کشی، تابلو، SAT)</li>
+                    <li>کمیسیونینگ و تحویل (Run-Test، آموزش O&M، PAC/FAC)</li>
+                    <li>بهره‌برداری و مانیتورینگ ۱۲ ماهه(کالیبراسیون، KPI، گزارش CSR/ESG)</li>
+                    <li>برندسازی/درآمدی (Sponsorship، Ads، لانچ رسانه‌ای، SLA محتوایی)</li>
+                </ol>
+                <h4>6.2 Milestones (نمونه)</h4>
+                <ul>
+                    <li><b>M0:</b> تصویب منشور/بودجه</li>
+                    <li><b>W4:</b> اتمام طراحی/BoM</li>
+                    <li><b>W10:</b> پایان تولید + FAT</li>
+                    <li><b>W14:</b> نصب + SAT</li>
+                    <li><b>W16:</b> PAC (تحویل موقت)</li>
+                    <li><b>M12:</b> Gate Review توسعه</li>
+                </ul>
+                
+                <h3>7) برنامه کنترل کیفیت (QA/QC) و ITP خلاصه</h3>
+                <table>
+                    <thead><tr><th>گیت</th><th>فعالیت</th><th>معیار پذیرش</th></tr></thead>
+                    <tbody>
+                        <tr><td>ITP-1</td><td>بررسی طراحی تفصیلی</td><td>نقشه‌ها، BoM، محاسبات، HSE-by-Design</td></tr>
+                        <tr><td>ITP-2</td><td>FAT مکانیک/هیدرولیک</td><td>نشتی صفر در 1.25× فشار کاری، راندمان پمپ/موتور</td></tr>
+                        <tr><td>ITP-3</td><td>FAT الکتریک/قدرت</td><td>آزمون بار، محافظت‌ها، کنتورینگ DC/AC</td></tr>
+                        <tr><td>ITP-4</td><td>SAT سایت</td><td>عملکرد زیر ترافیک واقعی، همبندی، ایمنی</td></tr>
+                        <tr><td>ITP-5</td><td>PAC</td><td>Run 168h، Uptime ≥ 97%</td></tr>
+                        <tr><td>ITP-6</td><td>FAC</td><td>گزارش 3 ماه KPI، آموزش O&M، اسناد نهایی</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section: Business Case -->
+        <section class="container fade-in">
+            <div class="glass-card content-section">
+                <h3>8) مدل نگهداری (O&M) و قابلیت اطمینان</h3>
+                <ul>
+                    <li><b>PM ماهانه:</b> بازدید بصری، گریس‌کاری یاتاقان، فیلتر هیدرولیک.</li>
+                    <li><b>PM فصلی:</b> کالیبراسیون سنسورها/کنتورها، تست BMS، تمیزکاری پنل‌ها.</li>
+                    <li><b>Spares:</b> کیت فنر/یاتاقان/سیل، ماژول DC/DC یدک، ماژول کنترلر.</li>
+                    <li><b>هدف:</b> Uptime ≥ 97%، MTBS ارتقا تا > 1500 ساعت.</li>
+                </ul>
+
+                <h3>9) KPIهای فنی و کسب‌وکار</h3>
+                <ul>
+                    <li><b>فنی:</b> kWh تولیدی PV/KERS، Uptime، SOC باتری، بار DC، کاهش CO₂eq.</li>
+                    <li><b>عملیاتی:</b> مصرف پایه قبل/بعد از LED، زمان جست‌وجوی پارک (در صورت PGS)، گزارش خرابی.</li>
+                    <li><b>درآمدی:</b> درآمد اسپانسر/Ads، Impressions، CTR نمایشگرها.</li>
+                    <li><b>نمادین:</b> Reach رسانه‌ای، رضایت کارکنان، حضور در گزارش CSR/ESG.</li>
+                </ul>
+                
+                <h3>10) اقتصاد پروژه – برآورد هزینه پایلوت (Realistic CAPEX Breakdown)</h3>
+                <table>
+                    <thead><tr><th>بخش هزینه</th><th>توضیح فنی</th><th>هزینه تخمینی (USD)</th></tr></thead>
+                    <tbody>
+                        <tr><td>۱. ماژول KERS هیدرولیکی (۲ واحد)</td><td>سازه مکانیکی، آکومولاتور، ژنراتور DC، DC/DC، حفاظت، کالیبراسیون</td><td>$12,000</td></tr>
+                        <tr><td>۲. سیستم خورشیدی 15 kWp</td><td>پنل مونو PERC + سازه سقفی + کابلینگ + MPPT صنعتی</td><td>$15,000</td></tr>
+                        <tr><td>۳. نوسازی کامل روشنایی LED هوشمند</td><td>چراغ‌های DC، سنسور حضور، دیمر، نصب</td><td>$8,000</td></tr>
+                        <tr><td>۴. میکروگرید DC + ذخیره‌ساز انرژی</td><td>تابلو DC، BMS، باتری LiFePO₄ (۵–۱۰ kWh)، سوپرکپ، حفاظت</td><td>$10,000</td></tr>
+                        <tr><td>۵. سیستم IoT + داشبورد + نمایشگر تبلیغاتی برند</td><td>کنتور DC، کنترلر صنعتی، وب‌داشبورد، مانیتور انرژی + اسلات تبلیغات</td><td>$5,000</td></tr>
+                        <tr><td>۶. نصب، راه‌اندازی، تست، HSE + حاشیه ریسک (۱۰٪)</td><td>زیرسازی، کابل‌کشی، SAT، آموزش، مستندسازی</td><td>$5,000</td></tr>
+                        <tr><td><b>جمع کل سرمایه‌گذاری پایلوت</b></td><td colspan="2"><b>CAPEX نهایی پروژه (دو واحد KERS + PV + LED + IoT) ≈ $50,000</b></td></tr>
+                    </tbody>
+                </table>
+                <p><b>جریان سالانه (نمونه):</b></p>
+                <table>
+                    <thead><tr><th>منبع ارزش</th><th>درآمد / صرفه‌جویی سالانه</th></tr></thead>
+                    <tbody>
+                        <tr><td>تولید برق خورشیدی (PV)</td><td>≈ 3,375 دلار</td></tr>
+                        <tr><td>کاهش مصرف با LED هوشمند</td><td>≈ 3,000 دلار</td></tr>
+                        <tr><td>تولید انرژی KERS</td><td>۲۰ تا ۷۰ دلار (نمادین)</td></tr>
+                        <tr><td>درآمد اسپانسرینگ برند همسو</td><td>10,000 تا 15,000 دلار</td></tr>
+                        <tr><td>درآمد تبلیغات نمایشگرهای دیجیتال</td><td>3,000 تا 5,000 دلار</td></tr>
+                        <tr><td><b>جمع کل جریان ارزش سالانه</b></td><td><b>حدود 20,000 تا 25,000 دلار</b></td></tr>
+                        <tr><td><b>دوره بازگشت سرمایه (Payback)</b></td><td><b>حدود ۲ تا ۳ سال</b></td></tr>
+                    </tbody>
+                </table>
+                <p><b>نتیجه:</b> مدل مالی فقط زمانی سودده، پایدار و قابل دفاع است که «ترکیبی» باشد: (خورشیدی + صرفه‌جویی LED + درآمد رسانه‌ای + اسپانسرینگ). KERS بیشتر یک «نماد تکنولوژیک و رسانه‌ای» است تا منبع اصلی انرژی — اما همان چیزی‌ست که نگاه آینده محور گلرنگ را متفاوت و قابل روایت می‌سازد.</p>
+
+                <h3>11) ریسک‌ها و پاسخ‌ها (خلاصه)</h3>
+                 <table>
+                    <thead><tr><th>ریسک</th><th>احتمال/اثر</th><th>پاسخ</th></tr></thead>
+                    <tbody>
+                        <tr><td>تولید پایین PV</td><td>L/H</td><td>طراحی سازه و زاویه، نگهداشت شست‌وشو</td></tr>
+                        <tr><td>استهلاک هیدرولیک</td><td>M/M</td><td>طراحی محافظه‌کارانه، کیت یدک، فیلتراسیون</td></tr>
+                        <tr><td>عدم جذب اسپانسر</td><td>M/H</td><td>بسته برندینگ قوی + KPI شفاف + naming rights</td></tr>
+                        <tr><td>نپذیرفتن کاربر</td><td>L/M</td><td>پروفیل نرم، تست میدانی راننده، راهنما/علائم</td></tr>
+                        <tr><td>تاخیر تأمین</td><td>M/M</td><td>دو منبع، سفارش زودهنگام Long-Lead</td></tr>
+                    </tbody>
+                </table>
+                
+                <h3>12) نکات اجرایی</h3>
+                <ul>
+                    <li><b>فنی:</b> سیستم هیبریدی با میکروگرید DC، PV، LED و KERS هیدرولیکی ← کارآمد و مقیاس‌پذیر.</li>
+                    <li><b>اقتصادی:</b> جریان درآمد/صرفه‌جویی چندمنبعی ← Payback 2–3 سال.</li>
+                    <li><b>برند/CSR:</b> دارایی نمادین و رسانه‌ای مستمر برای گلرنگ؛ داستان سبزِ قابل نمایش.</li>
+                    <li><b>گام بعد:</b> تأیید Phase 1 (طراحی و تأمین) و قفل‌کردن یک اسپانسر طلایی قبل از نصب.</li>
+                </ul>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- About Me Section -->
+    <footer id="about-me">
+        <div class="container fade-in">
+             <div class="about-me-content">
+                <div class="about-me-photo">
+                    <!-- This div uses 3.png as a background image placeholder. -->
+                </div>
+                <div class="about-me-details">
+                    <h2>Nazanin Kavousi</h2>
+                    <p class="title">Product Concept Designer & Marketing Expert<br>Hasti Aryan Tamin Co.</p>
+                    <ul class="contact-info">
+                        <li>
+                            <a href="http://hastitaamin.com" target="_blank">
+                                <span>hastitaamin.com</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:Kavousi.Nazanin@HastiTamin.com">
+                               <span>Kavousi.Nazanin@HastiTamin.com</span>
+                               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            </a>
+                        </li>
+                        <li>
+                           <span>Ph.D. in Marketing</span>
+                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6.32L1 21l11-6 9-4.91V9L12 3zm0 8.69L6.11 9 12 5.95 17.89 9 12 11.69zM5 13.18v-3.72L3 8.39v7.31l2 1.09zm14 0v-3.72L17 8.39v7.31l2 1.09z"/></svg>
+                        </li>
+                         <li>
+                           <span>M.A. in Industrial Design</span>
+                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6.32L1 21l11-6 9-4.91V9L12 3zm0 8.69L6.11 9 12 5.95 17.89 9 12 11.69zM5 13.18v-3.72L3 8.39v7.31l2 1.09zm14 0v-3.72L17 8.39v7.31l2 1.09z"/></svg>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple fade-in animation on scroll
+        const sections = document.querySelectorAll('section, footer');
+
+        const options = {
+            root: null, // it is the viewport
+            threshold: 0.1, // 10% of the item is visible
+            rootMargin: "0px"
+        };
+
+        const observer = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            });
+        }, options);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
